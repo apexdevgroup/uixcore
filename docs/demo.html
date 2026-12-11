@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>uixcore demo</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/type.css"><link rel="stylesheet" href="../css/components.css">
+<style>@font-face{font-family:"Inter Variable";font-weight:100 900;src:url(../fonts/inter-latin.woff2) format("woff2")}
+.line-field::before{background-image:url(../brand/line-field.svg)} section{padding-block:40px} .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:16px}</style>
+</head>
+<body>
+<main>
+<section class="line-field on-dark"><div class="wrap">
+  <p class="t-label" style="color:var(--accent)">uixcore 1.0.0</p>
+  <h1 class="t-h2" style="margin-top:16px">Shared APEX design system</h1>
+  <div class="row"><p class="tagline"><span class="dot" aria-hidden="true"></span><span class="tagline-words"><span>Build.</span> <span>Maintain.</span> <span>Evolve.</span></span></p></div>
+  <div class="row"><a class="btn-primary" href="#"><span>Primary on dark</span><span aria-hidden="true">↗</span></a><span class="pill">Pill on dark</span><span class="status status--live">Live</span><span class="status status--prototype">Prototype</span><span class="status status--concept">Concept</span></div>
+</div></section>
+<section><div class="wrap">
+  <h2 class="t-h3">Type</h2>
+  <p class="t-display">Display</p><p class="t-h2">Heading 2</p><p class="t-h3">Heading 3</p><p class="t-body">Body text, Inter Medium with tight tracking.</p><p class="t-label">Label</p>
+  <div class="rule" style="margin-block:32px"></div>
+  <h2 class="t-h3">Actions and labels</h2>
+  <div class="row"><a class="btn-primary" href="#"><span>Primary</span><span aria-hidden="true">↗</span></a><a class="link-arrow" href="#">Arrow link →</a><span class="pill">Pill</span><span class="placeholder-tag">To come</span></div>
+  <div class="row"><span class="status status--pass">Pass</span><span class="status status--warn">Warn</span><span class="status status--fail">Fail</span><span class="status status--info">Info</span><span class="status status--live">Live</span><span class="status status--prototype">Prototype</span><span class="status status--concept">Concept</span><span class="live-dot is-pulsing" role="img" aria-label="Live"></span></div>
+  <h2 class="t-h3" style="margin-top:32px">Results and states</h2>
+  <div class="row">
+    <div class="score-ring" style="--value:72;--tone:var(--pass)"><div class="score-ring__value"><span class="score-ring__num">72</span><span class="score-ring__max">out of 100</span></div></div>
+    <div class="score-ring score-ring--sm" style="--value:40;--tone:var(--warn)"><div class="score-ring__value"><span class="score-ring__num">40</span><span class="score-ring__max">out of 100</span></div></div>
+  </div>
+  <div class="row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="state"><p class="state__title">Nothing here yet</p><p class="state__text">Empty state.</p></div>
+    <div class="state state--loading"><p class="state__title">Loading…</p></div>
+    <div class="state state--error"><p class="state__title">Couldn't load that</p><p class="state__text">Error state.</p></div>
+  </div>
+</div></section>
+</main>
+</body>
+</html>

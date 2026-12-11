@@ -1,0 +1,10 @@
+/* For Tailwind 4 sites. In the site's main CSS, after @import "tailwindcss":
+     @import "uixcore/css/tailwind.css";
+   Gives Tailwind the APEX theme (bg-night, text-mute, rounded-lg...) and the plain token names the
+   shared CSS uses, with base and components in the right cascade layers. */
+@import "./tailwind-theme.css";
+@import "./tokens.css";
+@import "./base.css" layer(base);
+@import "./type.css" layer(components);
+@import "./components.css" layer(components);
+@import "./print.css";

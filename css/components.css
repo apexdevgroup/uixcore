@@ -1,0 +1,101 @@
+/* APEX shared components. Plain CSS on the token names in tokens.css; Tailwind sites import it inside
+   @layer components. Class names follow apexdevgroup.net (production) where both sites had one. */
+
+/* ---------- Brand marks ---------- */
+
+/* Tagline crescendo: "Build. Maintain. Evolve." Each word steps up in size, weight and brightness.
+   Markup: <p class="tagline"><span class="dot" aria-hidden="true"></span>
+             <span class="tagline-words"><span>Build.</span> <span>Maintain.</span> <span>Evolve.</span></span></p> */
+.tagline{display:flex;align-items:center;gap:.75rem;font-size:1rem;line-height:1;letter-spacing:-.02em}
+.tagline-words>span{display:inline-block}
+.tagline-words>span:nth-child(1){font-size:1em;font-weight:450;opacity:.8}
+.tagline-words>span:nth-child(2){font-size:1.2em;font-weight:650;opacity:.92}
+.tagline-words>span:nth-child(3){font-size:1.45em;font-weight:800;letter-spacing:-.03em}
+/* Small teal dot: the sparing accent. */
+.dot{display:inline-block;width:.5rem;height:.5rem;border-radius:99px;background:var(--accent);box-shadow:0 0 10px rgb(92 200 212 / .7)}
+
+/* Flowing line field behind a dark band (decorative). Still by default: nothing moves on its own for more
+   than 5 seconds. Copy brand/line-field.svg to /brand/ on the site. Content sits above it. */
+.line-field{position:relative;isolation:isolate;overflow:hidden;background-color:var(--night);color:#fff}
+.line-field::before{content:"";position:absolute;inset:-10% -5%;z-index:-1;pointer-events:none;background:url(/brand/line-field.svg) center/cover no-repeat;opacity:.55}
+.line-field::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 55%,var(--night))}
+
+/* Hairline with a small "+" in the middle. */
+.rule{position:relative;height:1px;background:color-mix(in srgb,var(--line) 90%,transparent)}
+.rule::before,.rule::after{content:"";position:absolute;left:50%;top:50%;background:var(--mute);border-radius:9px}
+.rule::before{width:1px;height:10px;transform:translate(-50%,-50%)}
+.rule::after{width:10px;height:1px;transform:translate(-50%,-50%)}
+.on-dark .rule{background:var(--line-dark)}
+
+/* ---------- Actions ---------- */
+
+/* Primary button: dark block plus a square arrow tile. Markup: <a class="btn-primary"><span>Label</span><span aria-hidden="true">svg</span></a> */
+.btn-primary{display:inline-flex;align-items:stretch;gap:2px;min-height:44px;font-size:1rem;line-height:1.375;color:#fff}
+.btn-primary>span{border-radius:var(--radius);background:var(--paper);transition:background-color .25s,color .25s}
+.btn-primary>span:first-child{display:flex;align-items:center;padding:.625rem 1.25rem}
+.btn-primary>span:last-child:not(:first-child){display:grid;place-items:center;width:44px}
+.btn-primary:hover>span{background:var(--accent-ink)}
+.btn-primary svg{transition:transform .3s}
+.btn-primary:hover svg{transform:translate(2px,-2px)}
+.on-dark .btn-primary>span{background:#fff;color:var(--paper)}
+.on-dark .btn-primary:hover>span{background:var(--accent)}
+@media (prefers-reduced-motion:reduce){.btn-primary svg{transition:none}.btn-primary:hover svg{transform:none}}
+
+/* Text link with optional arrow. */
+.link-arrow{display:inline-flex;align-items:center;gap:.5rem;font-size:1rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:color .2s}
+.link-arrow:hover{color:var(--accent-ink)}
+.on-dark .link-arrow:hover{color:var(--accent)}
+
+/* ---------- Labels ---------- */
+
+/* Pill tag (outlined). */
+.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--radius-pill);padding:.3rem .75rem;font-size:.875rem;line-height:1}
+.on-dark .pill{border-color:var(--line-dark);color:rgb(255 255 255 / .8)}
+
+/* Marker for content still to be supplied. */
+.placeholder-tag{display:inline-flex;align-items:center;margin-left:.5rem;vertical-align:middle;border-radius:var(--radius-pill);background:rgb(92 200 212 / .22);color:var(--accent-ink);padding:.2rem .55rem;font-size:11px;line-height:1;letter-spacing:.06em;text-transform:uppercase;text-indent:0}
+.on-dark .placeholder-tag{color:var(--accent)}
+
+/* Status pill: always text plus a dot, never color alone.
+   Results: --pass --warn --fail --info. Project stages: --live --prototype --concept. */
+.status{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:56px;padding:.3rem .6rem;border-radius:var(--radius-pill);font-size:11px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;font-weight:600}
+.status::before{content:"";width:6px;height:6px;border-radius:99px;background:currentColor;flex:none}
+.status--pass,.status--live{background:var(--pass-bg);color:var(--pass)}
+.status--warn,.status--prototype{background:var(--warn-bg);color:var(--warn)}
+.status--fail{background:var(--fail-bg);color:var(--fail)}
+.status--info,.status--concept{background:var(--ink-3);color:#444}
+.on-dark .status--live{background:#5cc8d433;color:var(--accent)}
+.on-dark .status--prototype{background:#f5b40033;color:#ffd166}
+.on-dark .status--concept{background:#ffffff1f;color:#ffffffcc}
+
+/* ---------- Results and states ---------- */
+
+/* Score gauge out of 100. Markup: <div class="score-ring" style="--value:72"><div class="score-ring__value">
+   <span class="score-ring__num">72</span><span class="score-ring__max">out of 100</span></div></div>
+   Set --tone to var(--pass), var(--warn) or var(--fail). */
+.score-ring{--value:0;--tone:var(--paper);position:relative;width:132px;height:132px;flex:none;border-radius:50%;background:conic-gradient(var(--tone) calc(var(--value)*3.6deg),var(--line) 0)}
+.score-ring::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--ink)}
+.score-ring__value{position:absolute;inset:0;z-index:1;display:grid;place-content:center;text-align:center}
+.score-ring__num{font-size:2.75rem;line-height:1;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.score-ring__max{display:block;margin-top:4px;color:var(--mute);font-size:.875rem;letter-spacing:-.01em}
+.score-ring--sm{width:72px;height:72px}
+.score-ring--sm::after{inset:6px}
+.score-ring--sm .score-ring__num{font-size:1.5rem}
+.score-ring--sm .score-ring__max{display:none}
+
+/* Empty, loading and error states. */
+.state{display:grid;justify-items:start;gap:8px;padding:32px 24px;border:1px dashed var(--line);border-radius:var(--radius-lg);background:var(--ink)}
+.state__title{font-size:1.125rem;line-height:1.33;letter-spacing:-.02em}
+.state__text{color:var(--mute);max-width:52ch;line-height:1.43}
+.state__action{margin-top:8px}
+.state--error{border:1px solid var(--error);border-left-width:3px;background:#fdeceb;color:#7a1a12}
+.state--error .state__text{color:#7a1a12}
+.state--loading{border-style:solid}
+
+/* Live pulse dot: two beats, then rest (WCAG 2.2.2). Add .is-pulsing to start it. */
+.live-dot{position:relative;display:inline-block;width:8px;height:8px;border-radius:999px;background:var(--accent-ink)}
+.live-dot::after{content:"";position:absolute;inset:-1px;border-radius:999px;border:1px solid var(--accent-ink);opacity:0}
+.live-dot.is-pulsing::after{animation:apex-pulse 2.2s var(--ease-out) 2}
+.live-dot-lg{width:14px;height:14px}
+@keyframes apex-pulse{from{transform:scale(1);opacity:.9}to{transform:scale(3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.live-dot::after{animation:none}}

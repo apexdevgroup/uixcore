@@ -1,0 +1,27 @@
+/* Shared print rules: every page prints as clean black-on-white, readable at 11pt, with external link addresses
+   written out. Sites add their own rules for site-specific chrome (menus, forms, animation hooks). */
+@media print{
+  html,body{background:#fff!important;color:#000!important}
+  *,*::before,*::after{animation:none!important;transition:none!important;box-shadow:none!important;text-shadow:none!important}
+  [data-print-exact]{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  [data-print-hide],.line-field::before,.line-field::after{display:none!important}
+  .line-field{background:#fff!important;color:#000!important}
+  *,.on-dark,.on-dark *{color:#000!important}
+  .text-mute,[class*="text-mute"]{color:#333!important}
+  .rule,.on-dark .rule{border-top:1px solid #bbb!important}
+  .pill{border:1px solid #999!important}
+  .score-ring{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  details>*:not(summary){display:block!important}
+  summary{list-style:none}
+  body{font-size:11pt;line-height:1.45}
+  p,li,dd,dt,td,th,blockquote,figcaption,a,span{letter-spacing:0!important}
+  .t-display{font-size:28pt!important;line-height:1.1!important;letter-spacing:-.02em!important}
+  .t-h2,.t-stat{font-size:22pt!important;line-height:1.15!important;letter-spacing:-.02em!important}
+  .t-h3{font-size:14pt!important;line-height:1.3!important;letter-spacing:0!important}
+  .t-body,p,li,dd,blockquote{font-size:11pt!important;line-height:1.45!important}
+  .t-label,.pill,figcaption,small,dt{font-size:10pt!important}
+  h1,h2,h3,.t-label{break-after:avoid}
+  figure,blockquote,li,dl>div{break-inside:avoid}
+  a{text-decoration:none}
+  main a[href^="http"]::after{content:" (" attr(href) ")";font-size:10pt;color:#333!important;word-break:break-all}
+}

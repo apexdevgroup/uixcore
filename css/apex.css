@@ -1,0 +1,7 @@
+/* Everything, for sites without Tailwind. Tailwind sites import the parts instead (see README). */
+@import "./tokens.css";
+@import "./fonts.css";
+@import "./base.css";
+@import "./type.css";
+@import "./components.css";
+@import "./print.css";

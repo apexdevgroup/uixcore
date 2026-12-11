@@ -1,0 +1,22 @@
+{
+  "name": "uixcore",
+  "version": "1.0.0",
+  "description": "APEX DEVELOPMENT GROUP shared design system: tokens, brand assets, base CSS and components.",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "files": ["css", "tokens", "brand", "fonts", "partials"],
+  "exports": {
+    "./css/*": "./css/*",
+    "./tokens/*": "./tokens/*",
+    "./brand/*": "./brand/*",
+    "./fonts/*": "./fonts/*",
+    "./partials/*": "./partials/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check"
+  },
+  "engines": { "node": ">=20" }
+}
