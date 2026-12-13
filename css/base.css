@@ -5,11 +5,20 @@ body{font-family:var(--font-sans);font-weight:500;letter-spacing:-.02em;-webkit-
 h1,h2,h3,h4{font-weight:500;text-wrap:balance}
 ::selection{background:var(--accent);color:var(--night)}
 :focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
-.on-dark :focus-visible,.on-dark:focus-visible{outline-color:var(--accent)}
+/* Dark bands: the light teal ring (10:1 on night). Covers .on-dark and the Tailwind shell's bg-night / bg-night/95
+   header and footer, which don't always carry .on-dark. Light panels inside a dark band (the mobile menu sheet) go
+   back to the dark teal ring. */
+.on-dark :focus-visible,.on-dark:focus-visible,[class*="bg-night"] :focus-visible,[class*="bg-night"]:focus-visible{outline-color:var(--accent)}
+.on-dark .on-light :focus-visible,.on-dark .bg-white :focus-visible,[class*="bg-night"] .on-light :focus-visible,[class*="bg-night"] .bg-white :focus-visible{outline-color:var(--accent-ink)}
 /* Skip-link and section targets take focus so Tab continues from there; they don't need a ring. */
 [tabindex="-1"]:focus{outline:none}
-button:not(:disabled),[role="button"],summary,label:has(input[type="checkbox"]),label:has(input[type="radio"]){cursor:pointer}
-button:disabled{cursor:not-allowed}
+/* Pointer on everything clickable, so nobody wonders where to click. Never hide the cursor. */
+a[href],button:not(:disabled),[role="button"],[role="tab"],[role="link"],summary,select:not(:disabled),
+input[type="checkbox"]:not(:disabled),input[type="radio"]:not(:disabled),input[type="submit"]:not(:disabled),input[type="button"]:not(:disabled),input[type="reset"]:not(:disabled),input[type="file"]:not(:disabled),
+label:has(input[type="checkbox"]:not(:disabled)),label:has(input[type="radio"]:not(:disabled)){cursor:pointer}
+button:disabled,select:disabled,input:disabled,textarea:disabled,[aria-disabled="true"]{cursor:not-allowed}
+[aria-busy="true"] [aria-disabled="true"]{cursor:progress}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border-width:0}
 .wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
-@media (prefers-reduced-motion:reduce){*,::before,::after{scroll-behavior:auto!important}}
+/* Reduced motion: no transitions, animations or smooth scrolling anywhere (hover lifts, menu slides, pulses). */
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}

@@ -7,11 +7,14 @@
   --color-night-2: #16171f; /* raised surfaces on dark */
   --color-line: #e0e0e0; /* hairlines on light */
   --color-line-dark: #2a2b33; /* hairlines on dark */
+  --color-line-strong: #767676; /* interactive borders on light: inputs, buttons, clickable cards (4.5:1 on ink, 4.1:1 on ink-2) */
+  --color-line-strong-dark: #8b8c94; /* interactive borders on dark: inputs, buttons (5.9:1 on night) */
   --color-paper: #0a0a0a; /* primary text */
   --color-mute: #666666; /* secondary text */
   --color-accent: #5cc8d4; /* APEX teal: on dark, markers and dots */
   --color-accent-ink: #0b7280; /* teal that passes contrast on white */
   --color-error: #b42318;
+  --color-error-dark: #ff9b8f; /* error text and borders on dark bands (9:1 on night) */
   --color-pass: #0b7280;
   --color-pass-bg: #5cc8d438;
   --color-warn: #8a5a00;

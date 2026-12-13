@@ -1,6 +1,6 @@
 {
   "name": "uixcore",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "APEX DEVELOPMENT GROUP shared design system: tokens, brand assets, base CSS and components.",
   "private": true,
   "type": "module",

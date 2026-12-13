@@ -46,6 +46,73 @@
 .link-arrow:hover{color:var(--accent-ink)}
 .on-dark .link-arrow:hover{color:var(--accent)}
 
+/* Secondary (ghost) button: outlined, for Copy, Download, Show more and other in-page actions.
+   Markup: <button class="btn-ghost" type="button">Copy</button> */
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.5rem 1.125rem;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--ink);color:var(--paper);font:inherit;font-size:1rem;line-height:1.375;text-decoration:none;cursor:pointer;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.btn-ghost:hover{border-color:var(--paper);background:var(--ink-2)}
+.btn-ghost:disabled,.btn-ghost[aria-disabled="true"]{opacity:.65}
+.on-dark .btn-ghost{border-color:var(--line-strong-dark);background:transparent;color:#fff}
+.on-dark .btn-ghost:hover{border-color:#fff;background:var(--night-2)}
+
+/* Touch targets: 44x44px minimum (WCAG 2.5.5 level). Add to small links and buttons in headers, footers and lists.
+   .tap-sm relaxes to 32px on large screens with a mouse, still above the 24px AA minimum (WCAG 2.5.8). */
+.tap,.tap-sm{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.tap-block{display:flex;align-items:center;min-height:44px}
+@media (min-width:64rem) and (pointer:fine){.tap-sm{min-height:32px}}
+
+/* Skip link: first thing in <body>, targets <main id="main" tabindex="-1">. Hidden until focused, then a white tab
+   with a two-tone ring (dark inner, teal outer) that shows on light and dark backgrounds alike.
+   Markup: <a class="skip-link" href="#main">Skip to content</a> */
+.skip-link{position:fixed;left:var(--gutter);top:var(--space-3);z-index:100;display:inline-flex;align-items:center;min-height:44px;padding:.625rem 1rem;border-radius:var(--radius);background:#fff;color:var(--paper);font-size:1rem;font-weight:600;line-height:1.375;text-decoration:underline;text-underline-offset:3px;transform:translateY(calc(-100% - 2rem))}
+.skip-link:focus{transform:none;outline:none;box-shadow:0 0 0 2px var(--paper),0 0 0 5px var(--accent)}
+
+/* Clickable card: one link per card, stretched over the whole card, with a visible button-style CTA.
+   Markup: <article class="card-link"><h3 class="card-link__title"><a class="card-link__link" href="...">Title</a></h3>
+             <p class="card-link__text">...</p><span class="card-link__cta" aria-hidden="true">Open tool <svg/></span></article>
+   The ring goes around the whole card when its link has keyboard focus. */
+.card-link{position:relative;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-6);border:1px solid var(--line-strong);border-radius:var(--radius-lg);background:var(--ink);color:var(--paper);cursor:pointer;transition:border-color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease)}
+.card-link:hover{border-color:var(--paper);box-shadow:0 10px 30px rgb(10 11 18 / .1);transform:translateY(-2px)}
+.card-link__title{font-size:1.375rem;line-height:1.23;letter-spacing:-.03em}
+.card-link__link{color:inherit;text-decoration:none}
+.card-link__link::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.card-link__link:focus-visible{outline:none}
+.card-link:has(.card-link__link:focus-visible){outline:3px solid var(--accent-ink);outline-offset:3px}
+.card-link__text{color:var(--mute);line-height:1.43}
+.card-link__cta{display:inline-flex;align-items:center;gap:.5rem;align-self:flex-start;margin-top:auto;min-height:44px;padding:.5rem 1rem;border-radius:var(--radius);background:var(--paper);color:#fff;font-size:1rem;line-height:1.375;transition:background-color .2s var(--ease)}
+.card-link:hover .card-link__cta,.card-link:has(.card-link__link:focus-visible) .card-link__cta{background:var(--accent-ink)}
+@media (prefers-reduced-motion:reduce){.card-link,.card-link__cta{transition:none}.card-link:hover{transform:none}}
+
+/* Disclosure (details/summary) styled as a link with a 44px target and a chevron.
+   Markup: <details class="disclosure"><summary>Details</summary>...</details> */
+.disclosure>summary{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;list-style:none}
+.disclosure>summary::-webkit-details-marker{display:none}
+.disclosure>summary::before{content:"";width:.45em;height:.45em;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s var(--ease)}
+.disclosure[open]>summary::before{transform:rotate(45deg)}
+.disclosure>summary:hover{color:var(--paper)}
+.on-dark .disclosure>summary{color:var(--accent)}
+.on-dark .disclosure>summary:hover{color:#fff}
+
+/* ---------- Forms ---------- */
+
+/* Text input, textarea and select. Always pair with a visible <label for>. Light by default; .on-dark for dark bands.
+   Errors: set aria-invalid="true" and point aria-describedby at a .field-error. */
+.input{width:100%;min-height:48px;padding:.75rem 1rem;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--ink);color:var(--paper);font:inherit;font-size:1rem;line-height:1.5;letter-spacing:-.01em}
+.input::placeholder{color:var(--mute);opacity:1}
+.input:hover{border-color:var(--paper)}
+.input:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px;border-color:var(--paper)}
+.input[aria-invalid="true"]{border-color:var(--error);border-width:2px}
+.on-dark .input{border-color:var(--line-strong-dark);background:var(--night-2);color:#fff}
+.on-dark .input::placeholder{color:rgb(255 255 255 / .62)}
+.on-dark .input:hover{border-color:#fff}
+.on-dark .input:focus-visible{outline-color:var(--accent);border-color:var(--accent)}
+.on-dark .input[aria-invalid="true"]{border-color:var(--error-dark)}
+/* Field error message: text plus an icon, never color alone. Markup: <p class="field-error" id="x-error" role="alert">...</p> */
+.field-error{display:flex;align-items:flex-start;gap:.5rem;margin-top:var(--space-2);color:var(--error);font-size:.9375rem;font-weight:600;line-height:1.43}
+.field-error::before{content:"!";flex:none;display:grid;place-items:center;width:1.25rem;height:1.25rem;margin-top:.05rem;border-radius:99px;background:currentColor;color:var(--ink);font-size:.8125rem;font-weight:800;line-height:1}
+.field-error:empty{display:none}
+.on-dark .field-error{color:var(--error-dark)}
+.on-dark .field-error::before{color:var(--night)}
+
 /* ---------- Labels ---------- */
 
 /* Pill tag (outlined). */

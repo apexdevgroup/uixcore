@@ -12,9 +12,9 @@ Private repository. Default branch `master`. Agents: read `AGENTS.md` first.
 | `tokens/tokens.json` | **The source of truth** for colors, fonts, radius, spacing, layout and easing. Edit here only. |
 | `css/tokens.css` | Generated. Plain CSS variables (`--night`, `--accent-ink`, `--radius-lg`, `--space-4`). |
 | `css/tailwind-theme.css` | Generated. The same values as a Tailwind 4 `@theme` (`--color-night`, so `bg-night` works). |
-| `css/base.css` | Page defaults, focus outline, selection, pointer cursors, `.sr-only`, `.wrap`. |
+| `css/base.css` | Page defaults, focus rings (dark teal on light, light teal on `.on-dark` and `bg-night` bands), selection, pointer cursors on every clickable element, reduced motion, `.sr-only`, `.wrap`. |
 | `css/type.css` | Type scale: `.t-display`, `.t-stat`, `.t-h2`, `.t-h3`, `.t-body`, `.t-small`, `.t-label`. |
-| `css/components.css` | Tagline crescendo and `.dot`, line field, `.rule`, `.btn-primary`, `.link-arrow`, `.pill`, `.placeholder-tag`, `.status` (results and project stages), `.score-ring`, `.state`, `.live-dot`. |
+| `css/components.css` | Tagline crescendo and `.dot`, line field, `.rule`, `.btn-primary`, `.link-arrow`, `.pill`, `.placeholder-tag`, `.status` (results and project stages), `.score-ring`, `.state`, `.live-dot`; since 1.1.0 also `.skip-link`, `.tap` / `.tap-sm` / `.tap-block` touch targets, `.btn-ghost`, `.card-link` (clickable card), `.disclosure`, `.input` and `.field-error`. |
 | `css/print.css` | Shared print rules (black on white, 11pt, link addresses written out). |
 | `css/fonts.css` | `@font-face` for Inter Variable from `/fonts/inter-latin.woff2`. |
 | `css/apex.css` | All of the above in one import, for sites without Tailwind. |
@@ -50,6 +50,24 @@ Nothing is loaded from another domain at runtime.
 
 **Brand files**: copy from `node_modules/uixcore/brand/` in the site's build step rather than committing second
 copies.
+
+## Accessibility rules (WCAG 2.2 AA)
+
+Every APEX site and tool is held to WCAG 2.2 AA, and these shared pieces do most of the work:
+
+- **Focus:** a 2px ring at 3px offset on every focusable element. Dark teal (`--accent-ink`) on light; light teal
+  (`--accent`, 10:1 on night) inside `.on-dark` or any `bg-night` header or footer; back to dark teal in a light
+  panel inside a dark band (add `.on-light` or `bg-white`, as on the mobile menu sheet).
+- **Cursor:** `cursor: pointer` on links, buttons, summaries, selects, checkboxes, radios and their labels;
+  `not-allowed` when disabled or `aria-disabled="true"`. Never hide the cursor.
+- **Borders:** use `--line-strong` (4.5:1 on white) for inputs, buttons and clickable cards; `--line` is for hairlines
+  only (it is under 3:1).
+- **Touch targets:** 44x44px with `.tap` (header nav, icon buttons, back to top) or `.tap-sm` (footer link lists;
+  32px on large screens with a mouse, still above the 24px AA minimum).
+- **Skip link:** `<a class="skip-link" href="#main">Skip to content</a>` first in `<body>`, `<main id="main" tabindex="-1">`.
+- **Forms:** visible `<label for>`, `.input`, and on error `aria-invalid="true"` plus `aria-describedby` pointing at a
+  `.field-error` with `role="alert"`. Busy buttons use `aria-disabled="true"` (not `disabled`) so focus stays put.
+- **Motion:** under `prefers-reduced-motion: reduce`, every transition and animation is cut to 0.01ms.
 
 ## Change something
 
