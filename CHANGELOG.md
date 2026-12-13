@@ -11,6 +11,8 @@ only; nothing renamed or removed.
 - Base: light teal focus ring in dark headers and footers that use `bg-night` without `.on-dark`; dark teal again in light
   panels (`.on-light`, `bg-white`) inside a dark band.
 - Base: `prefers-reduced-motion: reduce` now stops every transition and animation, not just smooth scrolling.
+- Arrows rule documented: ↗ only for links that open in a new tab (`target="_blank" rel="noopener noreferrer"` plus
+  "(opens in a new tab)" text); same-tab links and buttons use →. `.btn-primary svg.arrow-right` slides right on hover.
 - Components: `.skip-link` (two-tone ring, 44px), `.tap` / `.tap-sm` / `.tap-block` touch targets, `.btn-ghost`,
   `.card-link` (single-link clickable card with a visible CTA, hover lift, ring around the whole card, reduced-motion
   safe), `.disclosure` (44px summary with chevron), `.input` (light and `.on-dark`), `.field-error`.

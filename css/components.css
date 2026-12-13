@@ -29,6 +29,8 @@
 
 /* ---------- Actions ---------- */
 
+/* Arrows: ↗ (diagonal) ONLY for links that open in a new tab; → (svg.arrow-right) for same-tab links and buttons.
+   See README, "Arrows". */
 /* Primary button: dark block plus a square arrow tile. Markup: <a class="btn-primary"><span>Label</span><span aria-hidden="true">svg</span></a> */
 .btn-primary{display:inline-flex;align-items:stretch;gap:2px;min-height:44px;font-size:1rem;line-height:1.375;color:#fff}
 .btn-primary>span{border-radius:var(--radius);background:var(--paper);transition:background-color .25s,color .25s}
@@ -37,6 +39,8 @@
 .btn-primary:hover>span{background:var(--accent-ink)}
 .btn-primary svg{transition:transform .3s}
 .btn-primary:hover svg{transform:translate(2px,-2px)}
+/* Same-tab arrow (svg.arrow-right) slides right instead of up and right. */
+.btn-primary:hover svg.arrow-right{transform:translateX(3px)}
 .on-dark .btn-primary>span{background:#fff;color:var(--paper)}
 .on-dark .btn-primary:hover>span{background:var(--accent)}
 @media (prefers-reduced-motion:reduce){.btn-primary svg{transition:none}.btn-primary:hover svg{transform:none}}

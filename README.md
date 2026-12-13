@@ -69,6 +69,19 @@ Every APEX site and tool is held to WCAG 2.2 AA, and these shared pieces do most
   `.field-error` with `role="alert"`. Busy buttons use `aria-disabled="true"` (not `disabled`) so focus stays put.
 - **Motion:** under `prefers-reduced-motion: reduce`, every transition and animation is cut to 0.01ms.
 
+## Arrows: ↗ means a new tab
+
+A standing APEX rule (Jeremy, 2026-12-13):
+
+- **↗ (diagonal arrow) always means the link opens in a new tab.** Use it only with
+  `target="_blank" rel="noopener noreferrer"` and screen-reader text:
+  `<span class="sr-only"> (opens in a new tab)</span>`.
+- **Same-tab links, CTAs and buttons use →** (or no arrow), never ↗. Form submit buttons are same-tab.
+- SVGs for the `.btn-primary` arrow tile (12x12, `aria-hidden="true"` on the wrapping span):
+  - Same tab →: `<svg class="arrow-right" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" stroke="currentColor" stroke-width="1.4"/></svg>`
+  - New tab ↗: `<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" stroke="currentColor" stroke-width="1.4"/></svg>`
+- On hover the → slides right (`svg.arrow-right`); the ↗ slides up and right.
+
 ## Change something
 
 1. Edit `tokens/tokens.json` (values) or the files in `css/` (patterns). Never edit `css/tokens.css` or
